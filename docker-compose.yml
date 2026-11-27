@@ -16,7 +16,7 @@ services:
 
   celery:
     build: .
-    command: celery -A server worker -l info
+    command: celery -A server worker -l info --concurrency=1
     volumes:
       - .:/app
     env_file:
